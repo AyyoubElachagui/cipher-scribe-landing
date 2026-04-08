@@ -1,0 +1,98 @@
+---
+const specs = [
+  { key: "Content Cipher", value: "AES-256-GCM" },
+  { key: "Key Wrapping", value: "RSA-2048 (OAEP)" },
+  { key: "Key Storage", value: "Android Keystore / iOS Keychain" },
+  { key: "Backup KDF", value: "PBKDF2-HMAC-SHA256" },
+  { key: "KDF Iterations", value: "100,000" },
+  { key: "Backup Cipher", value: "AES-256-GCM" },
+  { key: "Salt Size", value: "256 bits" },
+  { key: "GCM Tag", value: "128 bits" },
+  { key: "IV / Nonce", value: "96 bits" },
+];
+---
+
+<section id="security" class="py-20 md:py-28 bg-dark-900/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+        Built on <span class="text-emerald">Real Cryptography</span>
+      </h2>
+      <p class="mt-4 text-lg text-[#B0B0B0]">
+        Not marketing buzzwords. Actual algorithms you can verify.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+      <!-- Encryption Flow Diagram -->
+      <div class="flex flex-col items-center gap-0">
+        <!-- Box 1 -->
+        <div class="w-full max-w-sm border border-white/20 rounded-xl px-6 py-4 text-center bg-[#1B1B1B]">
+          <p class="font-semibold text-white">Your Note</p>
+        </div>
+
+        <!-- Arrow -->
+        <div class="flex flex-col items-center py-1">
+          <div class="w-px h-8 bg-emerald/50"></div>
+          <svg class="w-4 h-4 text-emerald -mt-1" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 16l-6-6h12z"/>
+          </svg>
+        </div>
+
+        <!-- Box 2 -->
+        <div class="w-full max-w-sm border-2 border-emerald rounded-xl px-6 py-4 text-center bg-[#1B1B1B]">
+          <p class="font-semibold text-white">AES-256-GCM Encryption</p>
+          <p class="text-xs text-[#B0B0B0] mt-1 font-mono">Random 256-bit key + 96-bit nonce</p>
+        </div>
+
+        <!-- Arrow -->
+        <div class="flex flex-col items-center py-1">
+          <div class="w-px h-8 bg-emerald/50"></div>
+          <svg class="w-4 h-4 text-emerald -mt-1" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 16l-6-6h12z"/>
+          </svg>
+        </div>
+
+        <!-- Box 3 -->
+        <div class="w-full max-w-sm border-2 border-emerald rounded-xl px-6 py-4 text-center bg-[#1B1B1B]">
+          <p class="font-semibold text-white">RSA-2048 Key Wrapping</p>
+          <p class="text-xs text-[#B0B0B0] mt-1 font-mono">AES key encrypted with your public key</p>
+        </div>
+
+        <!-- Arrow -->
+        <div class="flex flex-col items-center py-1">
+          <div class="w-px h-8 bg-emerald/50"></div>
+          <svg class="w-4 h-4 text-emerald -mt-1" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 16l-6-6h12z"/>
+          </svg>
+        </div>
+
+        <!-- Box 4 -->
+        <div class="w-full max-w-sm bg-emerald rounded-xl px-6 py-4 text-center">
+          <p class="font-semibold text-black">Encrypted Storage</p>
+          <p class="text-xs text-black/70 mt-1 font-mono">SQLite database on device</p>
+        </div>
+      </div>
+
+      <!-- Technical Specs -->
+      <div class="bg-[#1B1B1B] rounded-2xl border border-white/5 overflow-hidden">
+        <div class="px-6 py-4 border-b border-white/5">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+            <span class="ml-2 text-xs text-[#B0B0B0] font-mono">crypto-specs.txt</span>
+          </div>
+        </div>
+        <div class="p-6 font-mono text-sm">
+          {specs.map((spec) => (
+            <div class="flex justify-between py-2 border-b border-white/5 last:border-0">
+              <span class="text-[#B0B0B0]">{spec.key}</span>
+              <span class="text-emerald font-medium">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

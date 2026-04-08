@@ -1,0 +1,102 @@
+---
+const features = [
+  {
+    icon: "lock",
+    title: "End-to-End Encrypted",
+    desc: "Every note is encrypted with AES-256-GCM before it touches storage. Keys are wrapped with RSA-2048 and stored in your device's hardware security module.",
+  },
+  {
+    icon: "wifi-off",
+    title: "Fully Offline",
+    desc: "Cipher Scribe never connects to the internet. No cloud sync, no telemetry, no analytics. Your notes physically cannot leave your device.",
+  },
+  {
+    icon: "fingerprint",
+    title: "Biometric Lock",
+    desc: "Protect sensitive notes with Face ID or fingerprint. Private notes require biometric authentication every time you open them.",
+  },
+  {
+    icon: "edit",
+    title: "Rich Text Editor",
+    desc: "A Notion-like writing experience with bold, italic, headings, bullet lists, checklists, code blocks, blockquotes, links, and more.",
+  },
+  {
+    icon: "backup",
+    title: "Encrypted Backups",
+    desc: "Export password-protected backups encrypted with PBKDF2 + AES-256-GCM (100,000 iterations). Restore anytime on any device.",
+  },
+  {
+    icon: "key",
+    title: "Hardware-Backed Keys",
+    desc: "Your RSA-2048 key pair is generated on first launch and stored in Android Keystore or iOS Keychain — never in plain text, never extractable.",
+  },
+];
+---
+
+<section id="features" class="py-20 md:py-28">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold tracking-tight">
+        Everything You Need. <span class="text-emerald">Nothing You Don't.</span>
+      </h2>
+      <p class="mt-4 text-lg text-[#B0B0B0]">
+        A secure notes app that respects your privacy and gets out of your way.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {features.map((feature) => (
+        <div class="bg-[#1B1B1B] rounded-2xl p-6 border border-white/5 hover:border-emerald/30 transition-colors duration-300">
+          <div class="w-12 h-12 rounded-xl bg-emerald/10 flex items-center justify-center mb-4">
+            {feature.icon === "lock" && (
+              <svg class="w-6 h-6 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            )}
+            {feature.icon === "wifi-off" && (
+              <svg class="w-6 h-6 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="1" y1="1" x2="23" y2="23"/>
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+                <path d="M10.71 5.05A16 16 0 0 1 22.56 9"/>
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+            )}
+            {feature.icon === "fingerprint" && (
+              <svg class="w-6 h-6 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 11c0-1.1-.9-2-2-2s-2 .9-2 2 2 4 2 4"/>
+                <path d="M14 13c0 1.1.9 2 2 2s2-.9 2-2-2-4-2-4"/>
+                <path d="M12 11c0-1.1.9-2 2-2s2 .9 2 2"/>
+                <path d="M12 13c0 1.1-.9 2-2 2s-2-.9-2-2"/>
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+              </svg>
+            )}
+            {feature.icon === "edit" && (
+              <svg class="w-6 h-6 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            )}
+            {feature.icon === "backup" && (
+              <svg class="w-6 h-6 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="8 17 12 21 16 17"/>
+                <line x1="12" y1="12" x2="12" y2="21"/>
+                <path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/>
+              </svg>
+            )}
+            {feature.icon === "key" && (
+              <svg class="w-6 h-6 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+              </svg>
+            )}
+          </div>
+          <h3 class="text-lg font-semibold mb-2">{feature.title}</h3>
+          <p class="text-[#B0B0B0] text-sm leading-relaxed">{feature.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

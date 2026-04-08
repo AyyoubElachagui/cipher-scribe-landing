@@ -1,0 +1,58 @@
+---
+const title = "Cipher Scribe — Encrypted Notes App | Military-Grade Privacy for Android & iOS";
+const description = "Cipher Scribe is an offline-first encrypted notes app with RSA-2048 + AES-256-GCM security, biometric lock, rich text editor, and zero network access. Your notes never leave your device.";
+const keywords = "encrypted notes app, secure notes, private notes, offline notes app, AES-256 encryption, RSA-2048, biometric notes, encrypted journal, privacy notes app, secure notepad, end-to-end encrypted notes, military grade encryption notes";
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href="https://cipherscribe.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cipherscribe.app/" />
+    <meta property="og:image" content="https://cipherscribe.app/images/og-image.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://cipherscribe.app/images/og-image.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Cipher Scribe",
+      "operatingSystem": "Android, iOS",
+      "applicationCategory": "SecurityApplication",
+      "description": description,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    })} />
+  </head>
+  <body class="bg-black text-white font-sans antialiased">
+    <slot />
+  </body>
+</html>

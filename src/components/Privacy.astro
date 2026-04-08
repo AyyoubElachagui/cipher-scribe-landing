@@ -1,0 +1,41 @@
+---
+const promises = [
+  "We collect zero data. No accounts, no emails, no tracking.",
+  "The app requires zero internet permissions. Check the manifest yourself.",
+  "Your encryption keys are generated on-device and stored in hardware security modules.",
+  "We cannot read your notes. Nobody can. Not even with a court order — we don't have your keys.",
+  "The encryption is standard, auditable, and open to scrutiny: RSA-2048 + AES-256-GCM.",
+  "Backups are encrypted with your password using PBKDF2 (100K iterations) + AES-256-GCM.",
+];
+---
+
+<section class="py-20 md:py-28">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative rounded-2xl border border-emerald/30 bg-[#1B1B1B] p-8 md:p-12 shadow-[0_0_60px_-15px_rgba(80,200,120,0.15)]">
+      <!-- Shield Icon -->
+      <div class="flex justify-center mb-6">
+        <div class="w-16 h-16 rounded-full bg-emerald/10 flex items-center justify-center">
+          <svg class="w-8 h-8 text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+      </div>
+
+      <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8">
+        Our <span class="text-emerald">Privacy Promise</span>
+      </h2>
+
+      <ul class="space-y-4">
+        {promises.map((promise) => (
+          <li class="flex items-start gap-3">
+            <svg class="w-5 h-5 text-emerald flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span class="text-[#B0B0B0] text-sm leading-relaxed">{promise}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
